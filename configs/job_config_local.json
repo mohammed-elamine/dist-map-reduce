@@ -1,0 +1,23 @@
+{
+  "_comment": "Local MapReduce job for testing (requires manually starting workers)",
+  "_usage": "python -m mapreduce.worker --port 5051 & python -m mapreduce.worker --port 5052 & python -m mapreduce.scheduler configs/job_config_local.json",
+  
+  "is_remote": false,
+
+  "job_name": "WordCount_Local",
+  "job_module": "jobs/wordcount_job.py",
+  
+  "mapper_function": "mapper",
+  "reducer_function": "reducer",
+  "combiner_function": "combiner",
+  
+  "input_dir": "data/test_input",
+  "output_dir": "outputs/${job_name}/${timestamp:%Y%m%d_%H%M%S}",
+  
+  "num_threads": 2,
+  
+  "workers": [
+    {"host": "localhost", "port": 5051},
+    {"host": "localhost", "port": 5052}
+  ]
+}

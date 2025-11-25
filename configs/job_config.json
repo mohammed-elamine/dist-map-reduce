@@ -1,0 +1,19 @@
+{
+  "_comment": "Remote MapReduce job with dynamic worker discovery and auto port selection",
+  "_usage": "python mapreduce_cli.py run -n 10 configs/job_config.json",
+  
+  "is_remote": true,
+
+  "job_name": "WordCount",
+  "job_module": "/cal/exterieurs/melamine-25/map-reduce/jobs/wordcount_job.py",
+  
+  "mapper_function": "mapper",
+  "reducer_function": "reducer",
+  "combiner_function": "combiner",
+  
+  "input_dir": "/cal/exterieurs/melamine-25/map-reduce/data/test_input",
+  "output_dir": "/cal/exterieurs/melamine-25/map-reduce/outputs/${job_name}/${timestamp:%Y%m%d_%H%M%S}",
+  
+  "num_threads": 3
+}
+

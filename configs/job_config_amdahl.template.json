@@ -1,0 +1,31 @@
+{
+  "_comment": "Template for Amdahl's Law Experiment Configuration",
+  "_instructions": [
+    "1. Copy this file to job_config_amdahl.json",
+    "2. Replace <YOUR_USERNAME> with your actual username",
+    "3. Update input_dir to point to your test data",
+    "4. Optionally adjust num_threads based on worker capacity",
+    "5. Run experiment: python experiments/amdahl/amdahl_experiment.py --progressive"
+  ],
+  
+  "is_remote": true,
+
+  "job_name": "AmdahlExperiment_WordCount",
+  "job_module": "/cal/exterieurs/<YOUR_USERNAME>/map-reduce/jobs/wordcount_job.py",
+  
+  "mapper_function": "mapper",
+  "reducer_function": "reducer",
+  "combiner_function": "combiner",
+  
+  "input_dir": "/cal/exterieurs/<YOUR_USERNAME>/map-reduce/data/test_input",
+  "output_dir": "/cal/exterieurs/<YOUR_USERNAME>/map-reduce/outputs/${job_name}/${timestamp:%Y%m%d_%H%M%S}",
+  
+  "num_threads": 3,
+  
+  "_experiment_notes": {
+    "purpose": "Scalability testing with different worker counts",
+    "tested_workers": "Typically 1, 2, 3, 5, 10",
+    "output": "Results saved to experiments/amdahl_experiments/<experiment_id>/",
+    "data_size": "Use consistent input data across all tests for fair comparison"
+  }
+}

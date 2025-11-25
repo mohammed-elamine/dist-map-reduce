@@ -1,0 +1,33 @@
+{
+  "_comment": "Main deployment configuration for remote MapReduce execution",
+  "_usage": "python mapreduce_cli.py run -n 10 configs/job_config.json",
+  
+  "nfs_root": "/cal/exterieurs/melamine-25/map-reduce",
+  
+  "paths": {
+    "deployment_dir": "/cal/exterieurs/melamine-25/map-reduce/deployment",
+    "logs_dir": "/cal/exterieurs/melamine-25/map-reduce/logs",
+    "experiments_dir": "/cal/exterieurs/melamine-25/map-reduce/experiments"
+  },
+  
+  "local_workspace": "/Users/mohammed_elamine/Documents/00-AA-Learning/Telecom-Paris-MS-Data/1-Periode/Dist-Systems-Big-Data/dist-map-reduce",
+  
+  "files_to_deploy": [
+    "mapreduce/**/*.py",
+    "mapreduce/*.py",
+    "jobs/*.py",
+    "mapreduce_cli.py"
+  ],
+  
+  "worker_settings": {
+    "port": "auto",
+    "python_command": "python3",
+    "startup_delay": 0.5,
+    "health_check_timeout": 5
+  },
+  
+  "ssh_settings": {
+    "user": "melamine-25",
+    "ssh_opts": "-o StrictHostKeyChecking=accept-new -o ConnectTimeout=10"
+  }
+}

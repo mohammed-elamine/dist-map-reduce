@@ -1,0 +1,25 @@
+{
+  "_comment": "Amdahl's Law Experiment Configuration",
+  "_usage": "Used by amdahl_experiment.py to run scalability tests",
+  
+  "is_remote": true,
+
+  "job_name": "AmdahlExperiment_WordCount",
+  "job_module": "jobs/wordcount_job.py",
+  
+  "mapper_function": "mapper",
+  "reducer_function": "reducer",
+  "combiner_function": "combiner",
+  
+  "input_dir": "/cal/commoncrawl",
+  "input_files": [
+    "/cal/commoncrawl/CC-MAIN-20230320083513-20230320113513-00000.warc.wet"
+  ],
+  
+  "num_threads": 4,
+  
+  "_experiment_config": {
+    "experiment_dir": "experiments/amdahl_experiments/{{experiment_id}}",
+    "description": "Each Amdahl experiment gets a dedicated directory with all checkpoints"
+  }
+}

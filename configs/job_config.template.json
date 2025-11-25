@@ -1,0 +1,31 @@
+{
+  "_comment": "Template for remote MapReduce job configuration",
+  "_instructions": [
+    "1. Copy this file to job_config.json",
+    "2. Replace <YOUR_USERNAME> with your actual username",
+    "3. Update paths to match your NFS directory structure",
+    "4. Optionally customize job_name, num_threads, and functions"
+  ],
+  
+  "is_remote": true,
+
+  "job_name": "WordCount",
+  "job_module": "/cal/exterieurs/<YOUR_USERNAME>/map-reduce/jobs/wordcount_job.py",
+  
+  "mapper_function": "mapper",
+  "reducer_function": "reducer",
+  "combiner_function": "combiner",
+  
+  "input_dir": "/cal/exterieurs/<YOUR_USERNAME>/map-reduce/data/test_input",
+  "output_dir": "/cal/exterieurs/<YOUR_USERNAME>/map-reduce/outputs/${job_name}/${timestamp:%Y%m%d_%H%M%S}",
+  
+  "num_threads": 3,
+  
+  "_optional_fields": {
+    "input_files": ["Specify individual files instead of input_dir"],
+    "workers": [
+      {"host": "tp-1a201-01.enst.fr", "port": 5050},
+      {"_comment": "Only needed if NOT using -n flag for auto-discovery"}
+    ]
+  }
+}

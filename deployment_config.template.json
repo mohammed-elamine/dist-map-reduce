@@ -1,0 +1,48 @@
+{
+  "_comment": "Template for deployment configuration",
+  "_instructions": [
+    "1. Copy this file to deployment_config.json",
+    "2. Replace <YOUR_USERNAME> with your actual username (e.g., melamine-25)",
+    "3. Replace <ABSOLUTE_PATH_TO_YOUR_LOCAL_PROJECT> with full path to this project",
+    "4. Ensure all paths match your NFS mount structure"
+  ],
+  
+  "nfs_root": "/cal/exterieurs/<YOUR_USERNAME>/map-reduce",
+  
+  "paths": {
+    "deployment_dir": "/cal/exterieurs/<YOUR_USERNAME>/map-reduce/deployment",
+    "logs_dir": "/cal/exterieurs/<YOUR_USERNAME>/map-reduce/logs",
+    "experiments_dir": "/cal/exterieurs/<YOUR_USERNAME>/map-reduce/experiments"
+  },
+  
+  "local_workspace": "<ABSOLUTE_PATH_TO_YOUR_LOCAL_PROJECT>",
+  
+  "files_to_deploy": [
+    "mapreduce/**/*.py",
+    "mapreduce/*.py",
+    "jobs/*.py",
+    "mapreduce_cli.py"
+  ],
+  
+  "worker_settings": {
+    "port": "auto",
+    "python_command": "python3",
+    "startup_delay": 0.5,
+    "health_check_timeout": 5
+  },
+  
+  "ssh_settings": {
+    "user": "<YOUR_USERNAME>",
+    "ssh_opts": "-o StrictHostKeyChecking=accept-new -o ConnectTimeout=10"
+  },
+  
+  "_optional_fields": {
+    "worker_pools": {
+      "test": {
+        "hosts": ["tp-1a201-01.enst.fr", "tp-1a201-02.enst.fr"],
+        "description": "Small test pool"
+      },
+      "_comment": "Define pools for -p flag. Not needed when using -n for auto-discovery"
+    }
+  }
+}
